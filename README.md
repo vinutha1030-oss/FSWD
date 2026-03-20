@@ -1,98 +1,73 @@
-# SecureAuth Pro – Full Stack Authentication System
+# Employee CRUD App
 
-This project demonstrates a modern, production-ready user authentication system using Node.js, Express, MySQL (via Sequelize), and a responsive frontend with glassmorphism design.
+Simple Express.js API for managing employees with authentication and validation.
 
-## Features
+## Setup
 
-- 🔐 User registration with bcrypt hashing
-- 🔑 Secure login issuing JWT tokens
-- 🚪 Protected routes with token verification
-- 👥 Role-based access control (User/Admin)
-- ⚙️ Session management and logout
-- 🌙 Dark/Light mode toggle
-- 🧠 Password strength indicator, toast notifications, animated UI
-- 📱 Responsive design with glass-style cards
+1. Install dependencies:
 
-## Folder Structure
-
-```
-secure-auth-system/
-│
-├── client/               # Frontend files (HTML/CSS/JS)
-├── server/               # Backend Node/Express app
-│   ├── config/db.js      # Sequelize setup
-│   ├── controllers/      # Route handler logic
-│   ├── middleware/       # auth & role checks
-│   ├── models/           # Sequelize models
-│   ├── routes/           # Express routes
-│   └── utils/            # helper functions
-├── .env                  # environment variables
-├── package.json          # npm configuration
-└── README.md
+```bash
+npm install
 ```
 
-## Getting Started
+2. Create a `.env` file:
 
-### Prerequisites
+```env
+PORT=4000
+JWT_SECRET=change-this-secret
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD_HASH=<hashed password>
+ADMIN_ROLE=admin  # optional: admin or viewer
+```
 
-- Node.js installed
-- MySQL server running
+To generate a password hash (recommended), run:
 
-### Setup steps
+```bash
+node scripts/hash-password.js supersecret
+```
 
-1. **Clone or copy workspace**
-   ```bash
-   git clone <repo> secure-auth-system
-   cd secure-auth-system
-   ```
+Then copy the output into `ADMIN_PASSWORD_HASH`.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+3. Start the server:
 
-3. **Configure environment**
-   Copy `.env` and update values:
-   ```text
-   MYSQL_HOST=localhost
-   MYSQL_DATABASE=secureauth
-   MYSQL_USER=root
-   MYSQL_PASSWORD=yourpassword
-   JWT_SECRET=supersecretkey
-   PORT=5000
-   ```
+```bash
+npm run dev
+```
+3. Open the frontend in the browser:
 
-   Create the database in MySQL:
-   ```sql
-   CREATE DATABASE secureauth;
-   ```
+- http://localhost:4000/
+## API Endpoints
 
-4. **Run the server**
-   ```bash
-   npm run dev
-   ```
+- `POST /auth/login` - returns a JWT for admin access
+- `POST /auth/users` - create user (admin only)
+- `GET /employees` - list employees (protected; supports pagination + search)
+- `GET /employees/:id` - read single employee (protected)
+- `POST /employees` - create employee (admin only)
+- `PUT /employees/:id` - update employee (admin only)
+- `DELETE /employees/:id` - delete employee (admin only)
 
-   The server will sync models and start on port 5000.
+## API Documentation
 
-5. **Open the frontend**
-   Open `client/index.html` in your browser (live server recommended).
+Once the server is running, open:
 
-6. **Test the API**
-   - Use Postman or UI forms to register and login
-   - Valid endpoints:
-     - `POST /api/register`
-     - `POST /api/login`
-     - `GET /api/profile` (requires `Authorization: Bearer <token>`)
-     - `GET /api/admin` (Admin only)
-     - `POST /api/logout`
+- http://localhost:4000/docs
 
-## Additional Notes
+## Notes
 
-- Tokens expire after 1 hour. Frontend clears token on logout.
-- Role middleware ensures only admins can access `/admin`.
-- Passwords are hashed with `bcryptjs` and never stored plaintext.
+- Uses SQLite for storage (`data.sqlite3` created in repo root)
+- Passwords are hashed using bcrypt
+- Requests must include `Authorization: Bearer <token>` header for protected endpoints
 
-Feel free to extend this for production: add refresh tokens, rate limiting, helmet, CSRF protection, etc.
+## Frontend (optional)
 
----
-This system is suitable as a portfolio project or internship demo.
+A simple admin UI is available under `client/`.
+
+1. Start the API server:
+
+```bash
+npm run dev
+```
+
+2. Open `client/index.html` in your browser.
+
+> Note: The frontend expects the API to be running at `http://localhost:4000`.
